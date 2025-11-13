@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Hotel.Views.ContratacaoHospedagem"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="ContratacaoHospedagem"
+    BackgroundColor="{StaticResource Gray100}"
+    NavigationPage.HasNavigationBar="False">
+
+    <VerticalStackLayout Padding="10" VerticalOptions="CenterAndExpand">
+        <Label
+            FontFamily="Zalando"
+            FontSize="30"
+            Text="Cálculo da Diária"
+            TextColor="{StaticResource Primary}" />
+
+        <Frame Padding="10">
+            <VerticalStackLayout>
+                <Grid ColumnDefinitions="*, *, 2*" RowDefinitions="Auto, Auto">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Text="Adultos:" />
+
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        BindingContext="{x:Reference stpAdultos}"
+                        Text="{Binding Value}"
+                        TextColor="{StaticResource Primary}" />
+
+                    <Stepper
+                        x:Name="stpAdultos"
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        Increment="1"
+                        Maximum="10"
+                        Minimum="0" />
+
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Text="Crianças:" />
+
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        BindingContext="{x:Reference stpCriancas}"
+                        Text="{Binding Value}"
+                        TextColor="{StaticResource Primary}" />
+
+                    <Stepper
+                        x:Name="stpCriancas"
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Increment="1"
+                        Maximum="10"
+                        Minimum="0" />
+                </Grid>
+
+                <Label Text="Escolha sua Suite" />
+
+                <Picker
+                    x:Name="pckQuarto"
+                    Title="Selecione sua acomodação"
+                    ItemDisplayBinding="{Binding Descricao}" />
+
+                <Frame
+                    Margin="10"
+                    Padding="10"
+                    BackgroundColor="{StaticResource Gray900}">
+                    <VerticalStackLayout>
+                        <Label Text="Período da Estadia" />
+
+                        <HorizontalStackLayout>
+                            <Label Text="Check-in:" />
+                            <DatePicker x:Name="dtpCheckin" 
+                                        DateSelected="dtpCheckin_DateSelected"
+                                        Format="dd/MM/yyyy" />
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout>
+                            <Label Text="Check-out:" />
+                            <DatePicker x:Name="dtpCheckout" Format="dd/MM/yyyy" />
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Button Clicked="Button_Clicked" Text="Avançar" />
+
+            </VerticalStackLayout>
+        </Frame>
+
+    </VerticalStackLayout>
+
+</ContentPage>
